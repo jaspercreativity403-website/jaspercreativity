@@ -1,0 +1,18 @@
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { AddToCart } from "@/components/add-to-cart";
+import { ProductCard } from "@/components/product-card";
+import { products } from "@/lib/data";
+
+export function generateStaticParams() { return products.map(product => ({ slug: product.slug })); }
+
+export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const product = products.find(item => item.slug === slug);
+  if (!product) notFound();
+  const related = products.filter(item => item.category === product.category && item.slug !== product.slug).slice(0,3);
+  return <main className="pb-32 pt-28"><div className="page-shell grid gap-10 lg:grid-cols-[1.35fr_.65fr]">
+    <div className="grid gap-4 sm:grid-cols-2"><div className="relative aspect-[4/5] overflow-hidden bg-bone sm:col-span-2"><Image src={product.image} alt={product.imageAlt} fill priority sizes="(max-width:1024px) 100vw, 65vw" className="object-cover" /></div><div className="relative aspect-square overflow-hidden bg-bone"><Image src="/images/client-material.jpeg" alt="Close view of the fine wood material used in the studio" fill sizes="33vw" className="object-cover" /></div><div className="relative aspect-square overflow-hidden bg-bone"><Image src="/images/client-process.jpeg" alt="Hand-led process behind the piece" fill sizes="33vw" className="object-cover" /></div></div>
+    <aside className="lg:sticky lg:top-28 lg:h-fit"><p className="eyebrow text-ink/50">{product.category}</p><h1 className="mt-4 font-display text-5xl leading-[.95] md:text-7xl">{product.name}</h1><p className="mt-5 text-lg">USD ${product.price.toLocaleString()}</p><p className="mt-8 leading-7 text-ink/65">{product.description}</p><AddToCart slug={product.slug}/><dl className="mt-10 border-t border-ink/15 text-sm"><div className="grid grid-cols-3 border-b border-ink/15 py-4"><dt className="text-ink/45">Material</dt><dd className="col-span-2">{product.material}</dd></div><div className="grid grid-cols-3 border-b border-ink/15 py-4"><dt className="text-ink/45">Dimensions</dt><dd className="col-span-2">{product.dimensions}</dd></div><div className="grid grid-cols-3 border-b border-ink/15 py-4"><dt className="text-ink/45">Edition</dt><dd className="col-span-2">Small edition / natural variation expected</dd></div></dl><p className="mt-6 text-xs leading-5 text-ink/50">Worldwide shipping is assessed by destination. Currency conversions elsewhere on this demo are illustrative.</p></aside>
+  </div>{related.length > 0 && <section className="page-shell mt-32"><p className="eyebrow text-ink/50">Related forms</p><h2 className="mt-4 mb-10 font-display text-5xl">You may also consider</h2><div className="grid grid-cols-2 gap-5 md:grid-cols-3">{related.map((p,i)=><ProductCard key={p.slug} product={p} index={i}/>)}</div></section>}</main>;
+}

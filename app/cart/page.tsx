@@ -1,0 +1,16 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import { useStore } from "@/components/store-provider";
+import { products } from "@/lib/data";
+import { formatPrice } from "@/lib/format";
+
+export default function CartPage() {
+  const { cart, currency, updateItem, removeItem } = useStore();
+  const [notice, setNotice] = useState(false);
+  const rows = cart.map(item => ({ ...item, product: products.find(p => p.slug === item.slug)! })).filter(x => x.product);
+  const subtotal = rows.reduce((sum,row)=>sum + row.product.price * row.quantity,0);
+  return <main className="page-shell min-h-[75vh] pb-32 pt-36 md:pt-44"><p className="eyebrow text-ink/50">Your selection</p><h1 className="mt-4 font-display text-7xl md:text-9xl">Cart <sup className="text-2xl text-ink/35">{rows.length}</sup></h1>{rows.length === 0 ? <div className="mt-16 border-t border-ink/15 py-20 text-center"><p className="font-display text-4xl">Your cart is waiting for a form.</p><Link href="/shop" className="mt-8 inline-block bg-ink px-8 py-4 text-xs uppercase tracking-[.18em] text-ivory">Explore the collection</Link></div> : <div className="mt-14 grid gap-14 lg:grid-cols-[1.35fr_.65fr]"><div className="border-t border-ink/15">{rows.map(({product,quantity})=><div key={product.slug} className="grid grid-cols-[7rem_1fr] gap-5 border-b border-ink/15 py-6 sm:grid-cols-[9rem_1fr_auto]"><div className="relative aspect-[4/5]"><Image src={product.image} alt={product.imageAlt} fill sizes="150px" className="object-cover" /></div><div><Link href={`/product/${product.slug}`} className="font-display text-2xl">{product.name}</Link><p className="mt-2 text-xs uppercase tracking-[.14em] text-ink/45">{product.category}</p><div className="mt-6 flex w-fit items-center border border-ink/20"><button className="px-3 py-2" onClick={()=>updateItem(product.slug,quantity-1)} aria-label="Decrease quantity">−</button><span className="px-2 text-sm">{quantity}</span><button className="px-3 py-2" onClick={()=>updateItem(product.slug,quantity+1)} aria-label="Increase quantity">+</button></div><button onClick={()=>removeItem(product.slug)} className="mt-4 text-[10px] uppercase tracking-[.15em] text-ink/45 underline">Remove</button></div><p className="text-sm sm:text-right">{formatPrice(product.price*quantity,currency)}</p></div>)}</div><aside className="h-fit bg-bone p-7 md:p-10"><h2 className="font-display text-3xl">Order summary</h2><div className="mt-8 flex justify-between border-y border-ink/15 py-5 text-sm"><span>Subtotal</span><span>{formatPrice(subtotal,currency)}</span></div><p className="mt-5 text-xs leading-5 text-ink/50">Shipping, handling and destination requirements are confirmed individually before any order is accepted.</p><button onClick={()=>setNotice(true)} className="mt-8 w-full bg-ink px-5 py-5 text-xs uppercase tracking-[.16em] text-ivory">Demo checkout</button>{notice && <div role="status" className="mt-4 border border-clay/30 bg-ivory p-4 text-sm leading-6"><strong>Demo checkout — payments not yet enabled.</strong><br/>No payment has been taken and no order has been placed.</div>}<p className="mt-5 text-[10px] uppercase leading-5 tracking-[.12em] text-ink/40">Illustrative {currency} conversion · not a live exchange rate</p></aside></div>}</main>;
+}
