@@ -4,3 +4,4 @@ out/
 outputs/
 *.tsbuildinfo
 .env*
+!.env.example

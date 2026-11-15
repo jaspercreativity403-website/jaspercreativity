@@ -9,6 +9,7 @@ const config: Config = {
         ivory: "#FAF7F0",
         sand: "#D5C5AA",
         clay: "#AA745A",
+        burgundy: "#6D1F2A",
         tobacco: "#6D4934",
         bronze: "#8A7355",
         ink: "#24221F"

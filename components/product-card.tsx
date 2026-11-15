@@ -7,13 +7,14 @@ import { formatPrice } from "@/lib/format";
 import type { Product } from "@/lib/types";
 import { useStore } from "./store-provider";
 
-export function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
+export function ProductCard({ product, index = 0, dark = false }: { product: Product; index?: number; dark?: boolean }) {
   const { currency, addItem } = useStore();
   return <article className="group">
-    <Link href={`/product/${product.slug}`} className="relative block aspect-[4/5] overflow-hidden bg-bone">
-      <Image src={product.image} fill sizes="(max-width:768px) 50vw, 25vw" alt={product.imageAlt} className="object-cover transition duration-700 ease-out group-hover:scale-[1.035]" style={{ objectPosition: index % 3 === 1 ? "65% center" : "center" }} />
-      <span className="absolute left-4 top-4 text-[9px] uppercase tracking-[.18em] text-ivory mix-blend-difference">0{index + 1}</span>
+    <Link href={`/product/${product.slug}`} className={`relative block aspect-[4/5] overflow-hidden ${dark ? "bg-ivory/[.06]" : "bg-bone"}`}>
+      <div className="absolute inset-x-[12%] bottom-[6%] h-[74%] rounded-t-full bg-white/[.055]" />
+      <Image src={product.image} fill sizes="(max-width:768px) 50vw, 25vw" alt={product.imageAlt} className="object-contain p-5 drop-shadow-[0_24px_18px_rgba(30,20,14,.2)] transition duration-700 ease-out group-hover:scale-[1.035] md:p-8" />
+      <span className={`absolute left-4 top-4 text-[9px] uppercase tracking-[.18em] ${dark ? "text-ivory/45" : "text-ink/45"}`}>0{index + 1}</span>
     </Link>
-    <div className="flex items-start justify-between pt-4"><div><Link href={`/product/${product.slug}`} className="font-display text-xl">{product.name}</Link><p className="mt-1 text-[10px] uppercase tracking-[.16em] text-ink/50">{product.category} · {formatPrice(product.price, currency)}</p></div><button onClick={() => addItem(product.slug)} aria-label={`Add ${product.name} to cart`} className="grid h-9 w-9 place-items-center rounded-full border border-ink/20 transition hover:bg-ink hover:text-ivory"><Plus size={15} /></button></div>
+    <div className="flex items-start justify-between pt-4"><div><Link href={`/product/${product.slug}`} className="font-display text-xl">{product.name}</Link><p className={`mt-1 text-[10px] uppercase tracking-[.16em] ${dark ? "text-ivory/45" : "text-ink/50"}`}>{product.category} · {formatPrice(product.price, currency)}</p></div><button onClick={() => addItem(product.slug)} aria-label={`Add ${product.name} to cart`} className={`grid h-9 w-9 place-items-center rounded-full border transition ${dark ? "border-ivory/25 hover:bg-ivory hover:text-ink" : "border-ink/20 hover:bg-ink hover:text-ivory"}`}><Plus size={15} /></button></div>
   </article>;
 }

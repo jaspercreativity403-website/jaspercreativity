@@ -13,5 +13,8 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-i
 .link-underline::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -5px; height: 1px; background: currentColor; transition: right .35s ease; }
 .link-underline:hover::after { right: 0; }
 .page-shell { margin: 0 auto; max-width: 1600px; padding-left: clamp(1.25rem, 3vw, 3rem); padding-right: clamp(1.25rem, 3vw, 3rem); }
+.hero-canvas::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 74% 42%, rgba(255,255,255,.42), transparent 28%), linear-gradient(110deg, transparent 0 64%, rgba(109,31,42,.06) 64% 64.15%, transparent 64.15%); }
+.marquee-line { animation: marquee 30s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
 .focus-ring:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #AA745A; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }

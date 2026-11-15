@@ -5,8 +5,8 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 
 export const metadata: Metadata = {
-  title: { default: "Jasper Creativity Limited — Sculptural Design", template: "%s — Jasper Creativity Limited" },
-  description: "Collectible sculptural furniture, vessels and objects shaped by imagination in Lagos, Nigeria."
+  title: { default: "Jasper Creativity Limited — Handcrafted Sculptural Works", template: "%s — Jasper Creativity Limited" },
+  description: "Handcrafted vessels and sculptural works shaped and finished in Lagos, Nigeria, for collectors worldwide."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
