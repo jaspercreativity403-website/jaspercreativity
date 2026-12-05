@@ -7,7 +7,7 @@ import { useState } from "react";
 import { useStore } from "./store-provider";
 import type { Currency } from "@/lib/types";
 
-const nav = [["Collection", "/shop"], ["Process", "/#process"], ["Our Story", "/about"], ["Bespoke", "/bespoke"]];
+const nav = [["Collection", "/shop"], ["Process", "/#process"], ["About", "/about"], ["Bespoke", "/bespoke"]];
 
 export function Header() {
   const [open, setOpen] = useState(false);

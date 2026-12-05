@@ -16,6 +16,10 @@ export function ProductArtwork({
   imageClassName = "object-contain",
   bouquetClassName = "",
 }: ProductArtworkProps) {
+  if (product.imagePresentation === "photo") {
+    return <Image src={product.image} alt={product.imageAlt} fill priority={priority} sizes={sizes} className={`${imageClassName} !object-cover !p-0`} />;
+  }
+
   if (product.category !== "Vessels") {
     return <Image src={product.image} alt={product.imageAlt} fill priority={priority} sizes={sizes} className={imageClassName} />;
   }

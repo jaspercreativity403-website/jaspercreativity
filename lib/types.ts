@@ -7,6 +7,7 @@ export type Product = {
   price: number;
   image: string;
   imageAlt: string;
+  imagePresentation?: "cutout" | "photo";
   detailImage?: string;
   material: string;
   dimensions: string;
