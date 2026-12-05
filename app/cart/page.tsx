@@ -25,10 +25,11 @@ export default function CartPage() {
         <aside className="h-fit bg-bone p-7 md:p-10">
           <h2 className="font-display text-3xl">Selection summary</h2>
           <div className="mt-8 flex justify-between border-y border-ink/15 py-5 text-sm"><span>{hasQuotedPrices ? "Illustrative subtotal" : "Pricing"}</span><span>{hasQuotedPrices ? formatPrice(subtotal,currency) : "Confirmed on enquiry"}</span></div>
-          <p className="mt-5 text-xs leading-5 text-ink/50">Shipping, handling, availability and destination requirements are confirmed individually before an order is accepted.</p>
-          <Link href="/bespoke" className="mt-8 block w-full bg-ink px-5 py-5 text-center text-xs uppercase tracking-[.16em] text-ivory">Request this selection</Link>
+          <p className="mt-5 text-xs leading-5 text-ink/50">Proceed to checkout to place an order for these available products. Shipping, availability and payment are confirmed by the studio.</p>
+          <Link href="/checkout" className="mt-8 block w-full bg-ink px-5 py-5 text-center text-xs uppercase tracking-[.16em] text-ivory">Proceed to checkout</Link>
+          <Link href="/bespoke" className="mt-4 block w-full border border-ink/20 px-5 py-4 text-center text-xs uppercase tracking-[.16em]">Request a custom design</Link>
           <Link href="/ordering" className="mt-5 block text-center text-[10px] uppercase tracking-[.15em] text-ink/50 underline">How ordering works</Link>
-          <p className="mt-5 text-[10px] uppercase leading-5 tracking-[.12em] text-ink/40">Illustrative {currency} conversion · no payment taken online</p>
+          <p className="mt-5 text-[10px] uppercase leading-5 tracking-[.12em] text-ink/40">Illustrative {currency} conversion · payment instructions follow order confirmation</p>
         </aside>
       </div>}
   </main>;

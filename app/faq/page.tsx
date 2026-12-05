@@ -9,7 +9,7 @@ const questions = [
   ["Can I commission a particular colour or scale?", "Yes. Bespoke conversations can begin with a room, approximate dimensions, a colour direction or a desired mood. Feasibility and scope are confirmed by the studio."],
   ["Do you ship internationally?", "Worldwide enquiries are welcome. Packing, carrier options, handling requirements and the final shipping quote are assessed for the individual piece and destination."],
   ["Are duties and taxes included?", "Import duties, taxes and local clearance requirements vary by destination. Responsibility and estimated costs must be confirmed before an order is accepted."],
-  ["Can I pay online now?", "The online collection is currently presented in enquiry mode. Secure live checkout will be activated after the studio's merchant account, settlement details and shipping rules are approved."]
+  ["Can I place an order online?", "Yes. Add available products to the cart and complete checkout. The studio then confirms availability, shipping, final pricing and secure payment instructions. Custom designs are requested separately through the bespoke page."]
 ];
 
 export default function FAQPage() {

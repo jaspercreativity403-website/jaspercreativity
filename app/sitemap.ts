@@ -5,7 +5,7 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/shop", "/collections", "/about", "/bespoke", "/faq", "/ordering"];
+  const pages = ["", "/shop", "/collections", "/about", "/bespoke", "/cart", "/checkout", "/faq", "/ordering"];
   return [
     ...pages.map((path) => ({
       url: `${baseUrl}${path}`,

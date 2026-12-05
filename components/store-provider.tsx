@@ -10,6 +10,7 @@ type StoreContextValue = {
   addItem: (slug: string, quantity?: number) => void;
   updateItem: (slug: string, quantity: number) => void;
   removeItem: (slug: string) => void;
+  clearCart: () => void;
   count: number;
 };
 
@@ -49,6 +50,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     }),
     updateItem: (slug: string, quantity: number) => setCart(items => quantity <= 0 ? items.filter(item => item.slug !== slug) : items.map(item => item.slug === slug ? { ...item, quantity } : item)),
     removeItem: (slug: string) => setCart(items => items.filter(item => item.slug !== slug)),
+    clearCart: () => setCart([]),
     count: cart.reduce((total, item) => total + item.quantity, 0)
   }), [cart, currency]);
 

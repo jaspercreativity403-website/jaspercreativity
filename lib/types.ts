@@ -15,3 +15,31 @@ export type Product = {
 };
 
 export type CartItem = { slug: string; quantity: number };
+
+export type OrderLine = {
+  slug: string;
+  name: string;
+  quantity: number;
+  unitPrice: number;
+  dimensions: string;
+};
+
+export type Order = {
+  id: string;
+  createdAt: string;
+  status: "new" | "confirmed" | "completed" | "cancelled";
+  currency: Currency;
+  customer: {
+    fullName: string;
+    email: string;
+    phone: string;
+    address: string;
+    city: string;
+    state: string;
+    country: string;
+    notes: string;
+  };
+  items: OrderLine[];
+  subtotal: number;
+  requiresQuote: boolean;
+};
