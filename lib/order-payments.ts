@@ -1,6 +1,6 @@
 import "server-only";
 
-import { getOrders, saveOrders } from "./orders";
+import { getOrders, saveOrder } from "./orders";
 import type { PaystackTransaction } from "./paystack";
 
 export async function recordSuccessfulPayment(transaction: PaystackTransaction) {
@@ -20,6 +20,6 @@ export async function recordSuccessfulPayment(transaction: PaystackTransaction) 
     reference: transaction.reference,
     paidAt: transaction.paid_at ?? new Date().toISOString(),
   };
-  await saveOrders(orders);
+  await saveOrder(order);
   return true;
 }

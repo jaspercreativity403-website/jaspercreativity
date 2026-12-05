@@ -2,6 +2,7 @@ import "server-only";
 
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { database } from "./mongodb";
 import type { Order } from "./types";
 
 const localOrdersFile = path.join(process.cwd(), "data", "orders.json");
@@ -16,10 +17,18 @@ async function localOrders(): Promise<Order[]> {
 }
 
 export function orderStorageReady() {
-  return process.env.NODE_ENV !== "production" || Boolean(process.env.BLOB_STORE_ID);
+  return process.env.NODE_ENV !== "production" || Boolean(process.env.MONGODB_URI) || Boolean(process.env.BLOB_STORE_ID);
 }
 
 export async function getOrders(): Promise<Order[]> {
+  if (process.env.MONGODB_URI) {
+    const orders = await (await database()).collection<Order>("orders")
+      .find({}, { projection: { _id: 0 } })
+      .sort({ createdAt: -1 })
+      .limit(500)
+      .toArray();
+    return orders as Order[];
+  }
   if (process.env.BLOB_STORE_ID) {
     const { get } = await import("@vercel/blob");
     const result = await get(privateOrdersPath, { access: "private", useCache: false });
@@ -30,6 +39,14 @@ export async function getOrders(): Promise<Order[]> {
 }
 
 export async function saveOrders(orders: Order[]) {
+  if (process.env.MONGODB_URI) {
+    if (!orders.length) return;
+    await (await database()).collection<Order>("orders").bulkWrite(
+      orders.map(order => ({ replaceOne: { filter: { id: order.id }, replacement: order, upsert: true } })),
+      { ordered: false },
+    );
+    return;
+  }
   if (process.env.BLOB_STORE_ID) {
     const { put } = await import("@vercel/blob");
     await put(privateOrdersPath, JSON.stringify(orders, null, 2), {
@@ -42,4 +59,16 @@ export async function saveOrders(orders: Order[]) {
   }
   if (process.env.NODE_ENV === "production") throw new Error("Private order storage is not configured.");
   await fs.writeFile(localOrdersFile, `${JSON.stringify(orders, null, 2)}\n`, "utf8");
+}
+
+export async function saveOrder(order: Order) {
+  if (process.env.MONGODB_URI) {
+    await (await database()).collection<Order>("orders").replaceOne({ id: order.id }, order, { upsert: true });
+    return;
+  }
+  const orders = await getOrders();
+  const existing = orders.findIndex(candidate => candidate.id === order.id);
+  if (existing >= 0) orders[existing] = order;
+  else orders.unshift(order);
+  await saveOrders(orders.slice(0, 500));
 }

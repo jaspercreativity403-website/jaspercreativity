@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
-import { getOrders, orderStorageReady, saveOrders } from "@/lib/orders";
+import { orderStorageReady, saveOrder } from "@/lib/orders";
 import { initializePaystackTransaction } from "@/lib/paystack";
 import { getProducts } from "@/lib/products";
 import { rates } from "@/lib/data";
@@ -61,9 +61,7 @@ export async function POST(request: Request) {
     ...(!requiresQuote && { payment: { provider: "paystack" as const, status: "pending" as const, reference: "" } }),
   };
   if (order.payment) order.payment.reference = order.id;
-  const orders = await getOrders();
-  orders.unshift(order);
-  await saveOrders(orders.slice(0, 500));
+  await saveOrder(order);
   if (requiresQuote) return NextResponse.json({ orderId: order.id, requiresQuote: true }, { status: 201 });
 
   try {
