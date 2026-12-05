@@ -46,6 +46,10 @@ export default function CheckoutPage() {
       setSubmitting(false);
       return;
     }
+    if (result.authorizationUrl) {
+      window.location.assign(result.authorizationUrl);
+      return;
+    }
     setConfirmation(result);
     clearCart();
     setSubmitting(false);
@@ -71,7 +75,7 @@ export default function CheckoutPage() {
         <label className="text-xs uppercase tracking-[.14em] md:col-span-2">Order notes<textarea name="notes" rows={4} placeholder="Delivery notes or questions…" className="mt-3 w-full border border-ink/25 bg-transparent p-4 text-base normal-case tracking-normal outline-none placeholder:text-ink/35" /></label>
         <label className="sr-only" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
         {error && <p role="alert" className="text-sm text-burgundy md:col-span-2">{error}</p>}
-        <button disabled={submitting} className="bg-ink px-8 py-5 text-xs uppercase tracking-[.18em] text-ivory disabled:opacity-50 md:col-span-2">{submitting ? "Placing order…" : "Place order"}</button>
+        <button disabled={submitting} className="bg-ink px-8 py-5 text-xs uppercase tracking-[.18em] text-ivory disabled:opacity-50 md:col-span-2">{submitting ? "Preparing checkout…" : requiresQuote ? "Place order" : "Proceed to secure payment"}</button>
         <p className="text-xs leading-5 text-ink/45 md:col-span-2">Submitting creates an order request. The studio confirms availability, shipping and payment before the order becomes final.</p>
       </form>
       <aside className="h-fit bg-bone p-7 md:p-10">

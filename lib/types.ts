@@ -28,7 +28,7 @@ export type OrderLine = {
 export type Order = {
   id: string;
   createdAt: string;
-  status: "new" | "confirmed" | "completed" | "cancelled";
+  status: "new" | "pending_payment" | "paid" | "confirmed" | "completed" | "cancelled";
   currency: Currency;
   customer: {
     fullName: string;
@@ -43,4 +43,10 @@ export type Order = {
   items: OrderLine[];
   subtotal: number;
   requiresQuote: boolean;
+  payment?: {
+    provider: "paystack";
+    status: "pending" | "paid" | "failed";
+    reference: string;
+    paidAt?: string;
+  };
 };
