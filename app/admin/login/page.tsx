@@ -1,10 +1,8 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
 
 export default function AdminLoginPage() {
-  const router = useRouter();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -12,20 +10,32 @@ export default function AdminLoginPage() {
     event.preventDefault();
     setLoading(true);
     setError("");
-    const form = new FormData(event.currentTarget);
-    const response = await fetch("/api/admin/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: form.get("email"), password: form.get("password") }),
-    });
-    const result = await response.json();
-    if (!response.ok) {
-      setError(result.error ?? "Unable to sign in.");
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
+
+    try {
+      const form = new FormData(event.currentTarget);
+      const response = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: form.get("email"), password: form.get("password") }),
+        signal: controller.signal,
+      });
+      const result = await response.json().catch(() => null) as { error?: string } | null;
+      if (!response.ok) {
+        setError(result?.error ?? "Unable to sign in. Please check your details and try again.");
+        return;
+      }
+
+      window.location.assign("/admin");
+    } catch (requestError) {
+      setError(requestError instanceof DOMException && requestError.name === "AbortError"
+        ? "The sign-in request took too long. Please try again."
+        : "Unable to reach the server. Please try again.");
+    } finally {
+      window.clearTimeout(timeout);
       setLoading(false);
-      return;
     }
-    router.replace("/admin");
-    router.refresh();
   }
 
   return <main className="grid min-h-screen place-items-center bg-ink px-5 py-28 text-ivory">
