@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, Search, ShoppingBag, X } from "lucide-react";
+import { Menu, Search, ShoppingBag, UserRound, X } from "lucide-react";
 import { useState } from "react";
 import { useStore } from "./store-provider";
 import type { Currency } from "@/lib/types";
@@ -28,11 +28,12 @@ export function Header() {
             {(["USD", "EUR", "GBP", "NGN"] as Currency[]).map(c => <option key={c}>{c}</option>)}
           </select>
           <button onClick={() => setSearchOpen(!searchOpen)} aria-label="Search"><Search size={18} /></button>
+          <Link href="/account" aria-label="Customer account"><UserRound size={18} /></Link>
           <Link href="/cart" className="relative" aria-label={`Cart with ${count} items`}><ShoppingBag size={18} /><span className="absolute -right-2.5 -top-2.5 text-[9px]">{count}</span></Link>
         </div>
       </div>
       {searchOpen && <div className="mx-auto mt-2 flex max-w-[1600px] border border-ink/10 bg-ivory p-4 shadow-xl"><input autoFocus placeholder="Search works and finishes…" className="w-full bg-transparent font-display text-xl outline-none" /><button onClick={() => setSearchOpen(false)} aria-label="Close search"><X /></button></div>}
-      {open && <div className="fixed inset-0 z-50 flex flex-col bg-ink p-6 text-ivory md:hidden"><button className="self-end" onClick={() => setOpen(false)} aria-label="Close menu"><X /></button><nav className="mt-20 flex flex-col gap-5 font-display text-5xl">{nav.map(([label, href]) => <Link key={href} onClick={() => setOpen(false)} href={href}>{label}</Link>)}</nav><p className="mt-auto text-xs uppercase tracking-[.2em] text-ivory/60">Hand-shaped in Lagos.</p></div>}
+      {open && <div className="fixed inset-0 z-50 flex flex-col bg-ink p-6 text-ivory md:hidden"><button className="self-end" onClick={() => setOpen(false)} aria-label="Close menu"><X /></button><nav className="mt-20 flex flex-col gap-5 font-display text-5xl">{nav.map(([label, href]) => <Link key={href} onClick={() => setOpen(false)} href={href}>{label}</Link>)}</nav><div className="mt-10 flex flex-wrap gap-5 border-t border-ivory/15 pt-6 text-xs uppercase tracking-[.16em]"><Link onClick={() => setOpen(false)} href="/account/login">Sign in</Link><Link onClick={() => setOpen(false)} href="/account/signup">Create account</Link><Link onClick={() => setOpen(false)} href="/admin/login">Admin portal</Link></div><p className="mt-auto text-xs uppercase tracking-[.2em] text-ivory/60">Hand-shaped in Lagos.</p></div>}
     </header>
   );
 }
