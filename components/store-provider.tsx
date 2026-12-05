@@ -18,7 +18,7 @@ const StoreContext = createContext<StoreContextValue | null>(null);
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
-  const [currency, setCurrencyState] = useState<Currency>("USD");
+  const [currency, setCurrencyState] = useState<Currency>("NGN");
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -26,7 +26,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       const savedCart = localStorage.getItem("jcl-cart");
       const savedCurrency = localStorage.getItem("jcl-currency") as Currency | null;
       if (savedCart) setCart(JSON.parse(savedCart));
-      if (savedCurrency) setCurrencyState(savedCurrency);
+      if (savedCurrency === "USD" || savedCurrency === "NGN") setCurrencyState(savedCurrency);
     } catch {}
     setHydrated(true);
   }, []);

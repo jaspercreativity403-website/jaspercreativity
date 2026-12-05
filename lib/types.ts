@@ -1,4 +1,4 @@
-export type Currency = "USD" | "EUR" | "GBP" | "NGN";
+export type Currency = "USD" | "NGN";
 
 export type Product = {
   slug: string;

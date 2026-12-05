@@ -24,8 +24,8 @@ export function Header() {
           {nav.map(([label, href]) => <Link key={href} className="link-underline" href={href}>{label}</Link>)}
         </nav>
         <div className="flex items-center gap-4">
-          <select value={currency} onChange={e => setCurrency(e.target.value as Currency)} aria-label="Illustrative currency" className="hidden bg-transparent text-[10px] tracking-[.14em] outline-none sm:block">
-            {(["USD", "EUR", "GBP", "NGN"] as Currency[]).map(c => <option key={c}>{c}</option>)}
+          <select value={currency} onChange={e => setCurrency(e.target.value as Currency)} aria-label="Payment currency" className="hidden bg-transparent text-[10px] tracking-[.14em] outline-none sm:block">
+            {(["NGN", "USD"] as Currency[]).map(c => <option key={c}>{c}</option>)}
           </select>
           <button onClick={() => setSearchOpen(!searchOpen)} aria-label="Search"><Search size={18} /></button>
           <Link href="/account" aria-label="Customer account"><UserRound size={18} /></Link>

@@ -45,7 +45,7 @@ export async function POST(request: Request) {
   });
   if (!items.length) return NextResponse.json({ error: "Your cart is empty or contains unavailable products." }, { status: 400 });
 
-  const currency = ["USD", "EUR", "GBP", "NGN"].includes(input.currency ?? "") ? input.currency! : "USD";
+  const currency = ["USD", "NGN"].includes(input.currency ?? "") ? input.currency! : "NGN";
   const baseSubtotal = items.reduce((total, item) => total + item.unitPrice * item.quantity, 0);
   const requiresQuote = items.some(item => item.unitPrice <= 0);
   const subtotal = Math.round(baseSubtotal * rates[currency] * 100) / 100;
