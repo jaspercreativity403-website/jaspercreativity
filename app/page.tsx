@@ -92,6 +92,37 @@ export default async function Home() {
             <Link href="/about" className="mt-10 inline-flex items-center gap-6 border-b border-ivory/40 pb-3 text-[11px] uppercase tracking-[.18em]">Read the studio story <ArrowRight size={15} /></Link>
           </Reveal>
         </div>
+
+        <div className="mt-24 border-t border-ivory/20 pt-12 md:mt-32 md:pt-16">
+          <Reveal className="grid gap-8 lg:grid-cols-[.7fr_1.3fr] lg:items-end">
+            <div>
+              <p className="eyebrow text-ivory/45">Hand finishing / 03</p>
+              <h3 className="mt-6 font-display text-5xl leading-[.92] md:text-7xl">Sanded slowly.<br /><em className="font-normal text-[#d4a873]">Refined by touch.</em></h3>
+            </div>
+            <p className="max-w-2xl text-sm leading-7 text-ivory/65 lg:justify-self-end">Once the vessel has taken shape, the rim and contours are sanded by hand. Each pass smooths the raw wood surface, corrects the profile and prepares the piece for its final colour and decorative finish.</p>
+          </Reveal>
+
+          <div className="mt-12 grid gap-4 lg:grid-cols-12 lg:gap-5">
+            <Reveal className="relative aspect-[4/5] overflow-hidden bg-ivory/5 sm:aspect-[5/4] lg:col-span-7 lg:aspect-[4/3]">
+              <Image src="/process/sanding-rim-01.jpg" alt="Maker hand-sanding the rim of a raw wood-composite vase" fill sizes="(max-width:1024px) 100vw, 58vw" className="object-cover" />
+              <span className="absolute bottom-4 left-4 bg-ink/75 px-4 py-2 text-[10px] uppercase tracking-[.16em] backdrop-blur">01 · Shape the rim</span>
+            </Reveal>
+
+            <div className="grid grid-cols-2 gap-4 lg:col-span-5 lg:gap-5">
+              {[
+                ["/process/sanding-rim-02.jpg", "Close view of the vase rim being smoothed with sandpaper", "02 · Smooth"],
+                ["/process/sanding-rim-03.jpg", "The maker refining the inside and outside edge of the vase", "03 · Refine"],
+                ["/process/sanding-rim-04.jpg", "Hand-finishing the curved profile of the raw vase", "04 · Check"],
+                ["/process/sanded-form.jpg", "Raw vase form after its first hand-sanding stage", "05 · Ready"],
+              ].map(([src, alt, label], index) => (
+                <Reveal key={src} delay={index * .05} className="relative aspect-[4/5] overflow-hidden bg-ivory/5">
+                  <Image src={src} alt={alt} fill sizes="(max-width:1024px) 50vw, 21vw" className="object-cover" />
+                  <span className="absolute bottom-3 left-3 bg-ink/75 px-3 py-2 text-[9px] uppercase tracking-[.14em] backdrop-blur">{label}</span>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
