@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 const explore = [["Collection","/shop"],["Process","/#process"],["Our Story","/about"],["Bespoke","/bespoke"]];
-const help = [["Ordering","/ordering"],["Questions","/faq"],["Cart","/cart"]];
+const help = [["Ordering","/ordering"],["Questions","/faq"],["Cart","/cart"],["Admin","/admin/login"]];
 
 export function Footer() {
   return <footer className="bg-ink px-5 pb-8 pt-20 text-ivory md:px-10 md:pt-28">

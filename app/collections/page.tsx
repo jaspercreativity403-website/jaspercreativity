@@ -3,13 +3,13 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { collections } from "@/lib/data";
 
-const backgrounds = ["bg-[#d8c2a5]", "bg-[#c7ad98]", "bg-[#dedbd2]", "bg-[#c9a9a4]", "bg-[#c39a73]"];
+const backgrounds = ["bg-[#d8c2a5]", "bg-[#c7ad98]", "bg-[#dedbd2]", "bg-[#c9a9a4]", "bg-[#c39a73]", "bg-[#c8c5bd]", "bg-[#c7aa92]", "bg-[#b88d69]"];
 
 export default function CollectionsPage() {
   return <main className="pb-32 pt-36 md:pt-44">
     <div className="page-shell">
-      <p className="eyebrow text-ink/50">Five distinct expressions</p>
-      <h1 className="mt-4 max-w-5xl font-display text-7xl leading-[.88] md:text-9xl">One studio language.<br /><em className="font-normal text-burgundy">Five living forms.</em></h1>
+      <p className="eyebrow text-ink/50">The named collection</p>
+      <h1 className="mt-4 max-w-5xl font-display text-7xl leading-[.88] md:text-9xl">One studio language.<br /><em className="font-normal text-burgundy">Distinct living forms.</em></h1>
       <p className="ml-auto mt-10 max-w-lg leading-7 text-ink/60">Each work begins with a strong silhouette, then develops through colour, hand-drawn line and tactile relief. No two surfaces resolve in exactly the same way.</p>
       <div className="mt-24 grid gap-x-8 gap-y-24 md:grid-cols-2">
         {collections.map((collection,i)=><Link key={collection.title} href={collection.href} className={`group ${i%2 ? "md:mt-32" : ""}`}>

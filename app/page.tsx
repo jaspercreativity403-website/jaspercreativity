@@ -3,9 +3,13 @@ import Link from "next/link";
 import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { ProductCard } from "@/components/product-card";
-import { products } from "@/lib/data";
+import { ProductArtwork } from "@/components/product-artwork";
+import { getProducts } from "@/lib/products";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const products = await getProducts();
   const hero = products[0];
 
   return <main>
@@ -17,7 +21,7 @@ export default function Home() {
             <h1 className="mt-7 max-w-4xl font-display text-[clamp(4.2rem,9.2vw,9.4rem)] leading-[.78] tracking-[-.055em]">
               Vessels with<br /><em className="font-normal text-burgundy">a living pulse.</em>
             </h1>
-            <p className="mt-9 max-w-md text-sm leading-7 text-ink/65 md:text-base">Sculptural vases shaped and finished by hand—each surface carrying colour, rhythm and the visible character of its making.</p>
+            <p className="mt-9 max-w-md text-sm leading-7 text-ink/65 md:text-base">Flower vases shaped by hand from Jasfirbs—our resilient wood-abstract innovation—alongside trophy replicas and miniature houses.</p>
             <div className="mt-9 flex flex-wrap items-center gap-5">
               <Link href="/shop" className="group inline-flex items-center gap-7 bg-ink px-7 py-4 text-[11px] uppercase tracking-[.18em] text-ivory">Explore the vessels <ArrowRight size={15} className="transition group-hover:translate-x-1" /></Link>
               <Link href="/about" className="link-underline text-[11px] uppercase tracking-[.18em]">Meet the studio</Link>
@@ -28,8 +32,8 @@ export default function Home() {
         <div className="relative min-h-[32rem] self-stretch lg:min-h-[calc(100svh-7rem)]">
           <div className="absolute inset-x-[4%] bottom-[5%] top-[3%] rounded-t-[48%] bg-[#d2bda0] lg:inset-x-[8%]" />
           <span className="absolute right-0 top-[12%] font-display text-[9rem] leading-none text-ink/[.06] lg:text-[15rem]">01</span>
-          <Image src={hero.image} alt={hero.imageAlt} fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-contain object-center p-5 drop-shadow-[0_35px_28px_rgba(45,31,22,.22)] lg:p-10" />
-          <div className="absolute bottom-[8%] left-0 border-l border-ink/35 pl-4 text-[10px] uppercase leading-5 tracking-[.16em] text-ink/55"><p>Gold / Charcoal</p><p>Hand-finished</p></div>
+          <ProductArtwork product={hero} priority sizes="(max-width: 1024px) 100vw, 50vw" imageClassName="object-contain object-center p-5 drop-shadow-[0_35px_28px_rgba(45,31,22,.22)] lg:p-10" />
+          <div className="absolute bottom-[8%] left-0 border-l border-ink/35 pl-4 text-[10px] uppercase leading-5 tracking-[.16em] text-ink/55"><p>Jr. Jas</p><p>16 × 9½ inches</p></div>
         </div>
 
         <Link href="#collection" aria-label="Scroll to the collection" className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 items-center gap-3 text-[10px] uppercase tracking-[.18em] text-ink/50 lg:flex">Discover <ArrowDownRight size={15} /></Link>
@@ -105,13 +109,13 @@ export default function Home() {
       <div className="page-shell grid items-center gap-10 md:min-h-[90vh] md:grid-cols-2">
         <div className="relative min-h-[34rem] md:h-[90vh]">
           <span className="absolute left-0 top-14 font-display text-[10rem] text-ink/[.06] md:text-[14rem]">02</span>
-          <Image src={products[2].image} alt={products[2].imageAlt} fill sizes="(max-width:768px) 100vw, 50vw" className="object-contain p-8 drop-shadow-[0_35px_30px_rgba(45,31,22,.18)] md:p-16" />
+          <ProductArtwork product={products[2]} sizes="(max-width:768px) 100vw, 50vw" imageClassName="object-contain p-8 drop-shadow-[0_35px_30px_rgba(45,31,22,.18)] md:p-16" />
         </div>
         <Reveal className="pb-10 md:pb-0 md:pl-12">
           <p className="eyebrow text-ink/50">Made to be noticed</p>
           <h2 className="mt-6 font-display text-6xl leading-[.9] md:text-8xl">Every angle<br />has a story.</h2>
           <p className="mt-8 max-w-md leading-7 text-ink/65">These are statement pieces for considered interiors—equally at home in a private residence, hospitality space or curated collection.</p>
-          <Link href={`/product/${products[2].slug}`} className="mt-9 inline-flex items-center gap-6 border-b border-ink/40 pb-3 text-[11px] uppercase tracking-[.18em]">View Silver Line <ArrowRight size={15} /></Link>
+          <Link href={`/product/${products[2].slug}`} className="mt-9 inline-flex items-center gap-6 border-b border-ink/40 pb-3 text-[11px] uppercase tracking-[.18em]">View {products[2].name} <ArrowRight size={15} /></Link>
         </Reveal>
       </div>
     </section>

@@ -1,0 +1,100 @@
+[
+  {
+    "slug": "jr-jas",
+    "name": "Jr. Jas",
+    "category": "Vessels",
+    "price": 0,
+    "image": "/products/oba-burgundy.png",
+    "detailImage": "/products/burgundy-front.png",
+    "imageAlt": "Jr. Jas handcrafted burgundy, gold and black flower vase",
+    "material": "Hand-shaped Jasfirbs wood-abstract composite",
+    "dimensions": "16 in length × 9½ in breadth",
+    "description": "A compact statement flower vase with a confident geometric rhythm and a richly hand-finished surface.",
+    "featured": true
+  },
+  {
+    "slug": "kele",
+    "name": "Kele",
+    "category": "Vessels",
+    "price": 0,
+    "image": "/products/terra-leaf.png",
+    "imageAlt": "Kele handcrafted flower vase",
+    "material": "Hand-shaped Jasfirbs wood-abstract composite",
+    "dimensions": "16 in length × 9 in breadth",
+    "description": "A poised handcrafted flower vase shaped from resilient Jasfirbs and finished with individual character.",
+    "featured": true
+  },
+  {
+    "slug": "segzy",
+    "name": "Segzy",
+    "category": "Vessels",
+    "price": 0,
+    "image": "/products/adunni-gold.png",
+    "imageAlt": "Segzy handcrafted gold and black flower vase",
+    "material": "Hand-shaped Jasfirbs wood-abstract composite",
+    "dimensions": "14 in length × 10 in breadth",
+    "description": "A bold flower vase with an expressive crown, metallic warmth and graphic hand-worked detailing.",
+    "featured": true
+  },
+  {
+    "slug": "confy",
+    "name": "Confy",
+    "category": "Vessels",
+    "price": 0,
+    "image": "/products/terra-leaf.png",
+    "imageAlt": "Confy handcrafted flower vase",
+    "material": "Hand-shaped Jasfirbs wood-abstract composite",
+    "dimensions": "12 in length × 9½ in breadth",
+    "description": "A softly proportioned flower vase designed to bring colour and warmth to considered interiors.",
+    "featured": true
+  },
+  {
+    "slug": "trending",
+    "name": "Trending",
+    "category": "Vessels",
+    "price": 0,
+    "image": "/products/adunni-gold.png",
+    "imageAlt": "Trending orange handcrafted flower vase",
+    "material": "Hand-shaped Jasfirbs wood-abstract composite",
+    "dimensions": "15 in length × 9 in breadth",
+    "description": "An energetic orange statement vase with a contemporary silhouette and hand-finished surface.",
+    "featured": true
+  },
+  {
+    "slug": "experience",
+    "name": "Experience",
+    "category": "Vessels",
+    "price": 0,
+    "image": "/products/ayo-silver.png",
+    "imageAlt": "Experience tall cream and silver handcrafted flower vase",
+    "material": "Hand-shaped Jasfirbs wood-abstract composite",
+    "dimensions": "26 in length × 14 in breadth",
+    "description": "The collection's tallest flower vase, with an architectural profile and a commanding silver-toned finish.",
+    "featured": true
+  },
+  {
+    "slug": "domy",
+    "name": "Domy",
+    "category": "Vessels",
+    "price": 0,
+    "image": "/products/oba-burgundy.png",
+    "detailImage": "/products/burgundy-front.png",
+    "imageAlt": "Domy handcrafted burgundy and gold flower vase",
+    "material": "Hand-shaped Jasfirbs wood-abstract composite",
+    "dimensions": "12½ in length × 10 in breadth",
+    "description": "A grounded flower vase with generous proportions, metallic accents and a distinctive handcrafted identity.",
+    "featured": true
+  },
+  {
+    "slug": "africa-unity-sculpture",
+    "name": "Africa Unity Sculpture",
+    "category": "Sculptures",
+    "price": 0,
+    "image": "/products/africa-unity.png",
+    "imageAlt": "Copper and black handcrafted African unity sculpture with a globe and ring of figures",
+    "material": "Hand-shaped Jasfirbs wood-abstract composite",
+    "dimensions": "Dimensions confirmed on enquiry",
+    "description": "A symbolic sculptural work pairing the African continent with a circle of figures, raised on a hand-shaped pedestal.",
+    "featured": false
+  }
+]
