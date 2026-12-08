@@ -72,3 +72,22 @@ export async function saveOrder(order: Order) {
   else orders.unshift(order);
   await saveOrders(orders.slice(0, 500));
 }
+
+export async function updateOrderStatus(id: string, status: Order["status"]): Promise<Order | null> {
+  const updatedAt = new Date().toISOString();
+  if (process.env.MONGODB_URI) {
+    const result = await (await database()).collection<Order>("orders").findOneAndUpdate(
+      { id },
+      { $set: { status, updatedAt } },
+      { returnDocument: "after", projection: { _id: 0 } },
+    );
+    return result as Order | null;
+  }
+
+  const orders = await getOrders();
+  const index = orders.findIndex(order => order.id === id);
+  if (index < 0) return null;
+  orders[index] = { ...orders[index], status, updatedAt };
+  await saveOrders(orders.slice(0, 500));
+  return orders[index];
+}

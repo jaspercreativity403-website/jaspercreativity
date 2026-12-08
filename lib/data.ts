@@ -11,10 +11,3 @@ export const collections = products.map((product, index) => ({
   image: product.image,
   href: `/product/${product.slug}`,
 }));
-
-const configuredNgnRate = Number(process.env.NEXT_PUBLIC_NGN_PER_USD ?? "1600");
-
-export const rates = {
-  USD: 1,
-  NGN: Number.isFinite(configuredNgnRate) && configuredNgnRate > 0 ? configuredNgnRate : 1600,
-} as const;

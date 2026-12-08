@@ -46,6 +46,34 @@ export default async function Home() {
       </div>
     </section>
 
+    <section className="bg-ink py-20 text-ivory md:py-28" aria-labelledby="campaign-film-title">
+      <div className="page-shell">
+        <Reveal className="mb-10 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+          <div>
+            <p className="eyebrow text-ivory/45">Jasper Creativity film</p>
+            <h2 id="campaign-film-title" className="mt-5 max-w-4xl font-display text-5xl leading-[.92] md:text-7xl">See the craft<br /><em className="font-normal text-[#d4a873]">in motion.</em></h2>
+          </div>
+          <p className="max-w-md text-sm leading-7 text-ivory/60 md:pb-2">A closer look at the ideas, material and character behind Jasper Creativity Limited.</p>
+        </Reveal>
+
+        <Reveal className="relative overflow-hidden border border-ivory/15 bg-black shadow-[0_30px_80px_rgba(0,0,0,.28)]">
+          <video
+            className="max-h-[82svh] w-full bg-black object-contain"
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+            preload="metadata"
+            aria-label="Jasper Creativity Limited promotional film"
+          >
+            <source src="/videos/jasper-creativity-ad.mp4" type="video/mp4" />
+            Your browser does not support embedded video. You can <a href="/videos/jasper-creativity-ad.mp4">download the promotional film</a> instead.
+          </video>
+        </Reveal>
+      </div>
+    </section>
+
     <section className="page-shell py-28 md:py-44">
       <Reveal className="grid gap-8 lg:grid-cols-[.55fr_1.45fr]">
         <p className="eyebrow pt-3 text-ink/45">The studio language / 01</p>

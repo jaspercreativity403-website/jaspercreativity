@@ -4,55 +4,64 @@ import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useMemo, useState } from "react";
 import { useStore } from "@/components/store-provider";
-import { products } from "@/lib/data";
-import { formatPrice } from "@/lib/format";
+import { formatPrice, productPrice } from "@/lib/format";
+import { useProducts } from "@/lib/use-products";
 
 export default function CheckoutPage() {
   const { cart, currency, clearCart } = useStore();
+  const products = useProducts();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [confirmation, setConfirmation] = useState<{ orderId: string; requiresQuote: boolean } | null>(null);
-  const rows = useMemo(() => cart.map(item => ({ ...item, product: products.find(product => product.slug === item.slug) })).filter(row => row.product), [cart]);
-  const subtotal = rows.reduce((total, row) => total + (row.product?.price ?? 0) * row.quantity, 0);
-  const requiresQuote = rows.some(row => (row.product?.price ?? 0) <= 0);
+  const rows = useMemo(() => cart.map(item => ({ ...item, product: products.find(product => product.slug === item.slug) })).filter(row => row.product), [cart, products]);
+  const subtotal = rows.reduce((total, row) => total + (row.product ? productPrice(row.product, currency) : 0) * row.quantity, 0);
+  const requiresQuote = rows.some(row => !row.product || productPrice(row.product, currency) <= 0);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitting(true);
     setError("");
-    const form = new FormData(event.currentTarget);
-    const response = await fetch("/api/orders", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        currency,
-        website: form.get("website"),
-        items: cart,
-        customer: {
-          fullName: form.get("fullName"),
-          email: form.get("email"),
-          phone: form.get("phone"),
-          address: form.get("address"),
-          city: form.get("city"),
-          state: form.get("state"),
-          country: form.get("country"),
-          notes: form.get("notes"),
-        },
-      }),
-    });
-    const result = await response.json();
-    if (!response.ok) {
-      setError(result.error ?? "We could not place your order. Please try again.");
+    try {
+      const form = new FormData(event.currentTarget);
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          currency,
+          website: form.get("website"),
+          items: cart,
+          customer: {
+            fullName: form.get("fullName"),
+            email: form.get("email"),
+            phone: form.get("phone"),
+            address: form.get("address"),
+            city: form.get("city"),
+            state: form.get("state"),
+            country: form.get("country"),
+            notes: form.get("notes"),
+          },
+        }),
+      });
+      const result = await response.json().catch(() => null) as { error?: string; authorizationUrl?: string; orderId?: string; requiresQuote?: boolean } | null;
+      if (!response.ok || !result) {
+        setError(result?.error ?? "We could not place your order. Please try again.");
+        return;
+      }
+      if (result.authorizationUrl) {
+        window.location.assign(result.authorizationUrl);
+        return;
+      }
+      if (!result.orderId || typeof result.requiresQuote !== "boolean") {
+        setError("The server returned an invalid order response. Please try again.");
+        return;
+      }
+      setConfirmation({ orderId: result.orderId, requiresQuote: result.requiresQuote });
+      clearCart();
+    } catch {
+      setError("Unable to reach secure checkout. Check your connection and try again.");
+    } finally {
       setSubmitting(false);
-      return;
     }
-    if (result.authorizationUrl) {
-      window.location.assign(result.authorizationUrl);
-      return;
-    }
-    setConfirmation(result);
-    clearCart();
-    setSubmitting(false);
   }
 
   if (confirmation) return <main className="page-shell min-h-[75vh] pb-32 pt-40"><div className="mx-auto max-w-3xl border border-ink/15 bg-bone p-8 text-center md:p-16"><p className="eyebrow text-burgundy">Order received</p><h1 className="mt-5 font-display text-6xl">Thank you.</h1><p className="mt-7 text-lg">Your order number is <strong>{confirmation.orderId}</strong>.</p><p className="mx-auto mt-4 max-w-xl leading-7 text-ink/60">{confirmation.requiresQuote ? "The studio will confirm availability, final pricing, shipping and payment instructions before your order is accepted." : "The studio will confirm availability, shipping and payment instructions shortly."}</p><div className="mt-10 flex flex-wrap justify-center gap-4"><Link href="/shop" className="bg-ink px-7 py-4 text-xs uppercase tracking-[.16em] text-ivory">Continue shopping</Link><Link href="/bespoke" className="border border-ink/20 px-7 py-4 text-xs uppercase tracking-[.16em]">Request a custom design</Link></div></div></main>;
@@ -80,7 +89,7 @@ export default function CheckoutPage() {
       </form>
       <aside className="h-fit bg-bone p-7 md:p-10">
         <h2 className="font-display text-3xl">Your order</h2>
-        <div className="mt-6 border-t border-ink/15">{rows.map(row => row.product && <div key={row.product.slug} className="grid grid-cols-[4.5rem_1fr_auto] gap-4 border-b border-ink/15 py-5"><div className="relative aspect-[4/5] bg-ivory"><Image src={row.product.image} alt={row.product.imageAlt} fill sizes="80px" className="object-contain p-1" /></div><div><p className="font-display text-xl">{row.product.name}</p><p className="mt-1 text-[10px] uppercase tracking-[.12em] text-ink/45">Qty {row.quantity} · {row.product.dimensions}</p></div><p className="text-xs">{row.product.price > 0 ? formatPrice(row.product.price * row.quantity, currency) : "Quote"}</p></div>)}</div>
+        <div className="mt-6 border-t border-ink/15">{rows.map(row => row.product && <div key={row.product.slug} className="grid grid-cols-[4.5rem_1fr_auto] gap-4 border-b border-ink/15 py-5"><div className="relative aspect-[4/5] bg-ivory"><Image src={row.product.image} alt={row.product.imageAlt} fill sizes="80px" className="object-contain p-1" /></div><div><p className="font-display text-xl">{row.product.name}</p><p className="mt-1 text-[10px] uppercase tracking-[.12em] text-ink/45">Qty {row.quantity} · {row.product.dimensions}</p></div><p className="text-xs">{productPrice(row.product, currency) > 0 ? formatPrice(productPrice(row.product, currency) * row.quantity, currency) : "Quote"}</p></div>)}</div>
         <div className="mt-6 flex justify-between text-sm"><span>{requiresQuote ? "Current pricing" : "Subtotal"}</span><strong>{requiresQuote ? "Confirmed by studio" : formatPrice(subtotal, currency)}</strong></div>
         <div className="mt-8 border-t border-ink/15 pt-6"><p className="text-sm leading-6 text-ink/55">Looking for a different size, colour or one-of-a-kind piece?</p><Link href="/bespoke" className="mt-4 inline-block border-b border-ink/40 pb-2 text-[10px] uppercase tracking-[.15em]">Request a custom design</Link></div>
       </aside>

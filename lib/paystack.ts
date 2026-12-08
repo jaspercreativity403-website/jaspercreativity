@@ -25,6 +25,10 @@ function secretKey() {
   return key;
 }
 
+export function paystackIsConfigured() {
+  return Boolean(process.env.PAYSTACK_SECRET_KEY);
+}
+
 async function paystackRequest<T>(pathname: string, init?: RequestInit) {
   const response = await fetch(`${paystackBaseUrl}${pathname}`, {
     ...init,
@@ -50,6 +54,12 @@ export async function initializePaystackTransaction(input: {
   reference: string;
   callbackUrl: string;
 }) {
+  if (!Number.isSafeInteger(input.amount) || input.amount <= 0) {
+    throw new Error("Paystack amount must be a positive integer in the currency subunit.");
+  }
+  if (!/^[A-Z]{3}$/.test(input.currency)) throw new Error("Paystack currency is invalid.");
+  if (!input.reference || input.reference.length > 100) throw new Error("Paystack reference is invalid.");
+
   return paystackRequest<{ authorization_url: string; access_code: string; reference: string }>("/transaction/initialize", {
     method: "POST",
     body: JSON.stringify({
@@ -64,6 +74,7 @@ export async function initializePaystackTransaction(input: {
 }
 
 export function verifyPaystackTransaction(reference: string) {
+  if (!reference || reference.length > 100) throw new Error("Paystack reference is invalid.");
   return paystackRequest<PaystackTransaction>(`/transaction/verify/${encodeURIComponent(reference)}`);
 }
 

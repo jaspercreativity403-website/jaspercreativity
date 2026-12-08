@@ -10,6 +10,7 @@ function newProduct(): Product {
     name: "",
     category: "Vessels",
     price: 0,
+    priceNGN: 0,
     image: "",
     imageAlt: "",
     material: "Hand-shaped Jasfirbs wood-abstract composite",
@@ -118,7 +119,11 @@ export function AdminProducts({ initialProducts }: { initialProducts: Product[] 
             <label className="text-[10px] uppercase tracking-[.14em] text-ink/45">Category<select value={product.category} onChange={event => update(product.slug, { category: event.target.value as Product["category"] })} className="mt-2 w-full border-b border-ink/20 bg-transparent py-2 text-base normal-case tracking-normal text-ink outline-none"><option value="Vessels">Flower vase</option><option value="Sculptures">Sculpture / trophy / miniature</option></select></label>
             <label className="text-[10px] uppercase tracking-[.14em] text-ink/45">Measurements<input value={product.dimensions} onChange={event => update(product.slug, { dimensions: event.target.value })} placeholder="e.g. 16 in length × 9 in breadth" className="mt-2 w-full border-b border-ink/20 bg-transparent py-2 text-base normal-case tracking-normal text-ink outline-none" /></label>
             <label className="text-[10px] uppercase tracking-[.14em] text-ink/45">Material<input value={product.material} onChange={event => update(product.slug, { material: event.target.value })} className="mt-2 w-full border-b border-ink/20 bg-transparent py-2 text-base normal-case tracking-normal text-ink outline-none" /></label>
-            <label className="text-[10px] uppercase tracking-[.14em] text-ink/45">Price in USD (0 = request a quote)<input type="number" min="0" step="1" value={product.price} onChange={event => update(product.slug, { price: Number(event.target.value) })} className="mt-2 w-full border-b border-ink/20 bg-transparent py-2 text-base normal-case tracking-normal text-ink outline-none" /></label>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="text-[10px] uppercase tracking-[.14em] text-ink/45">Price in USD<input type="number" min="0" step="1" value={product.price} onChange={event => update(product.slug, { price: Number(event.target.value) })} className="mt-2 w-full border-b border-ink/20 bg-transparent py-2 text-base normal-case tracking-normal text-ink outline-none" /></label>
+              <label className="text-[10px] uppercase tracking-[.14em] text-ink/45">Price in NGN<input type="number" min="0" step="100" value={product.priceNGN ?? 0} onChange={event => update(product.slug, { priceNGN: Number(event.target.value) })} className="mt-2 w-full border-b border-ink/20 bg-transparent py-2 text-base normal-case tracking-normal text-ink outline-none" /></label>
+              <p className="text-[10px] leading-4 text-ink/40 sm:col-span-2">Enter exact prices for each currency. A value of 0 means request a quote in that currency.</p>
+            </div>
             <label className="text-[10px] uppercase tracking-[.14em] text-ink/45">Photo description<input value={product.imageAlt} onChange={event => update(product.slug, { imageAlt: event.target.value })} placeholder="Describe the colour and design" className="mt-2 w-full border-b border-ink/20 bg-transparent py-2 text-base normal-case tracking-normal text-ink outline-none" /></label>
             <label className="text-[10px] uppercase tracking-[.14em] text-ink/45">Product details<textarea rows={4} value={product.description} onChange={event => update(product.slug, { description: event.target.value })} placeholder="Tell customers about the shape, finish and character of the piece." className="mt-2 w-full border border-ink/20 bg-transparent p-3 text-sm normal-case leading-6 tracking-normal text-ink outline-none" /></label>
             <label className="flex items-center gap-3 text-[10px] uppercase tracking-[.14em] text-ink/55"><input type="checkbox" checked={Boolean(product.featured)} onChange={event => update(product.slug, { featured: event.target.checked })} /> Show as a featured product</label>

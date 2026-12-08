@@ -1,9 +1,9 @@
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import { orderStorageReady, saveOrder } from "@/lib/orders";
-import { initializePaystackTransaction } from "@/lib/paystack";
+import { initializePaystackTransaction, paystackIsConfigured } from "@/lib/paystack";
 import { getProducts } from "@/lib/products";
-import { rates } from "@/lib/data";
+import { productPrice } from "@/lib/format";
 import type { CartItem, Currency, Order } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -36,19 +36,21 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Complete all required contact and delivery fields." }, { status: 400 });
   }
 
+  const currency = ["USD", "NGN"].includes(input.currency ?? "") ? input.currency! : "NGN";
   const requested = Array.isArray(input.items) ? input.items.slice(0, 25) : [];
   const products = await getProducts();
   const items = requested.flatMap(item => {
     const product = products.find(candidate => candidate.slug === item.slug);
     const quantity = Math.min(20, Math.max(1, Math.floor(Number(item.quantity))));
-    return product ? [{ slug: product.slug, name: product.name, quantity, unitPrice: product.price, dimensions: product.dimensions }] : [];
+    return product ? [{ slug: product.slug, name: product.name, quantity, unitPrice: productPrice(product, currency), dimensions: product.dimensions }] : [];
   });
   if (!items.length) return NextResponse.json({ error: "Your cart is empty or contains unavailable products." }, { status: 400 });
 
-  const currency = ["USD", "NGN"].includes(input.currency ?? "") ? input.currency! : "NGN";
-  const baseSubtotal = items.reduce((total, item) => total + item.unitPrice * item.quantity, 0);
+  const subtotal = Math.round(items.reduce((total, item) => total + item.unitPrice * item.quantity, 0) * 100) / 100;
   const requiresQuote = items.some(item => item.unitPrice <= 0);
-  const subtotal = Math.round(baseSubtotal * rates[currency] * 100) / 100;
+  if (!requiresQuote && !paystackIsConfigured()) {
+    return NextResponse.json({ error: "Secure payment is temporarily unavailable. Please contact the studio directly." }, { status: 503 });
+  }
   const order: Order = {
     id: `JCL-${new Date().toISOString().slice(0, 10).replaceAll("-", "")}-${randomBytes(3).toString("hex").toUpperCase()}`,
     createdAt: new Date().toISOString(),
@@ -73,6 +75,9 @@ export async function POST(request: Request) {
       reference: order.id,
       callbackUrl: `${origin}/checkout/verify`,
     });
+    if (transaction.reference !== order.id || !transaction.authorization_url.startsWith("https://checkout.paystack.com/")) {
+      throw new Error("Paystack returned an invalid checkout response.");
+    }
     return NextResponse.json({ orderId: order.id, requiresQuote: false, authorizationUrl: transaction.authorization_url }, { status: 201 });
   } catch (error) {
     console.error("Unable to initialize Paystack transaction", error);

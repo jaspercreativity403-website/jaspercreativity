@@ -6,8 +6,10 @@ import type { PaystackTransaction } from "./paystack";
 export async function recordSuccessfulPayment(transaction: PaystackTransaction) {
   if (transaction.status !== "success") return false;
   const orders = await getOrders();
-  const order = orders.find(candidate => candidate.id === transaction.reference || candidate.id === transaction.metadata?.orderId);
-  if (!order || order.requiresQuote) return false;
+  const order = orders.find(candidate => candidate.id === transaction.reference);
+  if (!order || order.requiresQuote || !order.payment || order.payment.reference !== transaction.reference) return false;
+
+  if (transaction.metadata?.orderId && transaction.metadata.orderId !== order.id) return false;
 
   const expectedAmount = Math.round(order.subtotal * 100);
   if (transaction.amount !== expectedAmount || transaction.currency !== order.currency) return false;

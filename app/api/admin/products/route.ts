@@ -42,11 +42,13 @@ export async function POST(request: Request) {
   let suffix = 2;
   while (products.some(product => product.slug === slug)) slug = `${baseSlug}-${suffix++}`;
   const price = Number(input?.price ?? 0);
+  const priceNGN = Number(input?.priceNGN ?? 0);
   const product: Product = {
     slug,
     name,
     category: input?.category === "Sculptures" ? "Sculptures" : "Vessels",
     price: Number.isFinite(price) && price >= 0 ? price : 0,
+    priceNGN: Number.isFinite(priceNGN) && priceNGN >= 0 ? priceNGN : 0,
     image,
     imageAlt: cleanText(input?.imageAlt, 240) || `${name} handcrafted by Jasper Creativity Limited`,
     material: cleanText(input?.material, 200) || "Hand-shaped Jasfirbs wood-abstract composite",
@@ -71,6 +73,7 @@ export async function PUT(request: Request) {
 
   const current = products[index];
   const price = Number(input?.price ?? current.price);
+  const priceNGN = Number(input?.priceNGN ?? current.priceNGN ?? 0);
   const updated: Product = {
     ...current,
     name: cleanText(input?.name, 100) || current.name,
@@ -81,6 +84,7 @@ export async function PUT(request: Request) {
     image: cleanText(input?.image, 300) || current.image,
     imageAlt: cleanText(input?.imageAlt, 240) || current.imageAlt,
     price: Number.isFinite(price) && price >= 0 ? price : current.price,
+    priceNGN: Number.isFinite(priceNGN) && priceNGN >= 0 ? priceNGN : current.priceNGN,
     featured: Boolean(input?.featured),
   };
   products[index] = updated;

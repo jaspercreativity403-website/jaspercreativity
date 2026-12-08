@@ -16,6 +16,36 @@ export default function AboutPage() {
       </div>
     </section>
 
+    <section className="mt-32 overflow-hidden bg-[#d8c2a5]">
+      <div className="page-shell grid lg:min-h-[52rem] lg:grid-cols-[.9fr_1.1fr]">
+        <div className="relative min-h-[34rem] overflow-hidden lg:min-h-full">
+          <Image
+            src="/images/ceo-portrait-red-tie.png"
+            alt="Chief Executive Officer of Jasper Creativity Limited"
+            fill
+            sizes="(max-width: 1024px) 100vw, 45vw"
+            className="object-cover object-top"
+          />
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/70 to-transparent px-6 pb-7 pt-28 text-ivory md:px-10">
+            <p className="eyebrow text-ivory/65">Chief Executive Officer</p>
+            <p className="mt-2 font-display text-3xl">Jasper Creativity Limited</p>
+          </div>
+        </div>
+
+        <div className="flex items-center py-20 lg:px-20 lg:py-28 xl:px-28">
+          <div>
+            <p className="eyebrow flex items-center gap-3 text-ink/50"><span className="h-px w-10 bg-ink/35" /> Leadership</p>
+            <h2 className="mt-6 max-w-3xl font-display text-6xl leading-[.9] md:text-8xl">The vision behind<br /><em className="font-normal text-burgundy">the innovation.</em></h2>
+            <p className="mt-9 max-w-xl text-lg leading-8 text-ink/70">At the helm of Jasper Creativity Limited is a commitment to transform fine wood particles into resilient, expressive objects. The company&rsquo;s leadership continues to guide the development of Jasfirbs and its application across flower vases, trophy replicas and miniature houses.</p>
+            <div className="mt-12 grid max-w-xl gap-6 border-t border-ink/20 pt-6 sm:grid-cols-2">
+              <div><p className="eyebrow text-ink/40">Role</p><p className="mt-2 text-sm">Chief Executive Officer</p></div>
+              <div><p className="eyebrow text-ink/40">Based in</p><p className="mt-2 text-sm">Lagos, Nigeria</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section className="mt-32 bg-ink py-28 text-ivory">
       <div className="page-shell">
         <div className="grid gap-16 lg:grid-cols-2">

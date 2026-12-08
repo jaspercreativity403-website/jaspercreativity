@@ -4,7 +4,10 @@ export type Product = {
   slug: string;
   name: string;
   category: "Vessels" | "Sculptures";
+  /** Exact customer-facing price in USD. Zero means quote-only in USD. */
   price: number;
+  /** Exact customer-facing price in NGN. Zero or omitted means quote-only in NGN. */
+  priceNGN?: number;
   image: string;
   imageAlt: string;
   imagePresentation?: "cutout" | "photo";
@@ -28,6 +31,7 @@ export type OrderLine = {
 export type Order = {
   id: string;
   createdAt: string;
+  updatedAt?: string;
   status: "new" | "pending_payment" | "paid" | "confirmed" | "completed" | "cancelled";
   currency: Currency;
   customer: {

@@ -2,11 +2,14 @@
 
 import { useMemo, useState } from "react";
 import { ProductCard } from "@/components/product-card";
+import { useStore } from "@/components/store-provider";
+import { productPrice } from "@/lib/format";
 import type { Product } from "@/lib/types";
 
 export default function ShopClient({ products }: { products: Product[] }) {
   const [sort, setSort] = useState("Featured");
-  const filtered = useMemo(() => [...products].sort((a, b) => sort === "Price low" ? a.price - b.price : sort === "Price high" ? b.price - a.price : Number(!!b.featured) - Number(!!a.featured)), [products, sort]);
+  const { currency } = useStore();
+  const filtered = useMemo(() => [...products].sort((a, b) => sort === "Price low" ? productPrice(a, currency) - productPrice(b, currency) : sort === "Price high" ? productPrice(b, currency) - productPrice(a, currency) : Number(!!b.featured) - Number(!!a.featured)), [currency, products, sort]);
 
   return <main className="page-shell min-h-screen pb-32 pt-36 md:pt-44">
     <p className="eyebrow text-ink/50">The studio collection</p>

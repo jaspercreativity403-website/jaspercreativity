@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/add-to-cart";
 import { ProductArtwork } from "@/components/product-artwork";
 import { ProductCard } from "@/components/product-card";
+import { ProductPrice } from "@/components/product-price";
 import { getProducts } from "@/lib/products";
 
 export const dynamic = "force-dynamic";
@@ -23,7 +24,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     <aside className="lg:sticky lg:top-28 lg:h-fit">
       <p className="eyebrow text-ink/50">{product.category} · Hand-finished</p>
       <h1 className="mt-4 font-display text-5xl leading-[.95] md:text-7xl">{product.name}</h1>
-      <p className="mt-5 text-lg">{product.price > 0 ? `USD $${product.price.toLocaleString()}` : "Price on enquiry"}</p>
+      <ProductPrice product={product} className="mt-5 text-lg" />
       <p className="mt-8 leading-7 text-ink/65">{product.description}</p>
       <AddToCart slug={product.slug} />
       <dl className="mt-10 border-t border-ink/15 text-sm">
