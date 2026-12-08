@@ -108,11 +108,8 @@ export default async function Home() {
           </div>
         </div>
 
-        <div className="mt-20 grid gap-8 lg:grid-cols-[1.15fr_.85fr] lg:items-center">
-          <Reveal className="relative aspect-[4/5] overflow-hidden bg-ivory/5 md:aspect-[5/4]">
-            <Image src="/process/marked-form.png" alt="Unfinished vessel with hand-drawn guide lines before surface refinement" fill sizes="(max-width:1024px) 100vw, 58vw" className="object-cover" />
-          </Reveal>
-          <Reveal className="lg:pl-10">
+        <div className="mt-20 border-t border-ivory/20 pt-12 md:pt-16">
+          <Reveal className="max-w-4xl">
             <p className="eyebrow text-ivory/45">From structure to surface</p>
             <h3 className="mt-6 font-display text-5xl leading-[.95] md:text-7xl">Marked, refined<br />and finished.</h3>
             <p className="mt-8 max-w-lg leading-7 text-ivory/65">The drawn lines become a working map. The maker develops the contours, applies colour and metallic finishes, then refines the tactile surface without removing the evidence of the hand.</p>

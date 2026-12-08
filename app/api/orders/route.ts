@@ -4,6 +4,7 @@ import { orderStorageReady, saveOrder } from "@/lib/orders";
 import { initializePaystackTransaction, paystackIsConfigured } from "@/lib/paystack";
 import { getProducts } from "@/lib/products";
 import { productPrice } from "@/lib/format";
+import { sendNewOrderEmail } from "@/lib/order-email";
 import type { CartItem, Currency, Order } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -64,6 +65,7 @@ export async function POST(request: Request) {
   };
   if (order.payment) order.payment.reference = order.id;
   await saveOrder(order);
+  await sendNewOrderEmail(order, new URL(request.url).origin);
   if (requiresQuote) return NextResponse.json({ orderId: order.id, requiresQuote: true }, { status: 201 });
 
   try {

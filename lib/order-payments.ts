@@ -1,6 +1,7 @@
 import "server-only";
 
 import { getOrders, saveOrder } from "./orders";
+import { sendPaymentReceivedEmail } from "./order-email";
 import type { PaystackTransaction } from "./paystack";
 
 export async function recordSuccessfulPayment(transaction: PaystackTransaction) {
@@ -23,5 +24,6 @@ export async function recordSuccessfulPayment(transaction: PaystackTransaction) 
     paidAt: transaction.paid_at ?? new Date().toISOString(),
   };
   await saveOrder(order);
+  await sendPaymentReceivedEmail(order);
   return true;
 }

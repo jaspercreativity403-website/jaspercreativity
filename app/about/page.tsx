@@ -49,9 +49,8 @@ export default function AboutPage() {
     <section className="mt-32 bg-ink py-28 text-ivory">
       <div className="page-shell">
         <div className="grid gap-16 lg:grid-cols-2">
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div className="relative aspect-[4/5]"><Image src="/process/raw-form.png" fill sizes="(max-width:640px) 100vw, 25vw" className="object-cover" alt="Raw compressed wood-particle form during construction" /></div>
-            <div className="relative aspect-[4/5] sm:mt-20"><Image src="/process/marked-form.png" fill sizes="(max-width:640px) 100vw, 25vw" className="object-cover" alt="Unfinished vessel with guide lines for refinement" /></div>
+          <div className="max-w-xl">
+            <div className="relative aspect-[4/5]"><Image src="/process/raw-form.png" fill sizes="(max-width:1024px) 100vw, 45vw" className="object-cover" alt="Raw compressed wood-particle form during construction" /></div>
           </div>
           <div className="flex flex-col justify-center">
             <p className="eyebrow text-ivory/50">The hand-led process</p>
