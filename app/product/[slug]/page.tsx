@@ -5,12 +5,13 @@ import { ProductArtwork } from "@/components/product-artwork";
 import { ProductCard } from "@/components/product-card";
 import { ProductPrice } from "@/components/product-price";
 import { getProducts } from "@/lib/products";
+import { convertProductsToUsd } from "@/lib/exchange-rate";
 
 export const dynamic = "force-dynamic";
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const products = await getProducts();
+  const products = await convertProductsToUsd(await getProducts());
   const product = products.find(item => item.slug === slug);
   if (!product) notFound();
   const related = products.filter(item => item.slug !== product.slug && item.category === product.category).slice(0, 3);

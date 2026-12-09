@@ -5,11 +5,12 @@ import { Reveal } from "@/components/reveal";
 import { ProductCard } from "@/components/product-card";
 import { ProductArtwork } from "@/components/product-artwork";
 import { getProducts } from "@/lib/products";
+import { convertProductsToUsd } from "@/lib/exchange-rate";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const products = await getProducts();
+  const products = await convertProductsToUsd(await getProducts());
   const hero = products[0];
 
   return <main>
