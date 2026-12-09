@@ -11,6 +11,14 @@ function clientPromise() {
   if (!uri) throw new Error("MONGODB_URI is not configured.");
   if (!globalThis.jasperMongoClient) {
     const client = new MongoClient(uri, {
+      // Vercel functions create short-lived connections. Keep the pool small
+      // and make TLS/timeouts explicit for Atlas SRV connections.
+      tls: true,
+      maxPoolSize: 5,
+      minPoolSize: 0,
+      serverSelectionTimeoutMS: 10_000,
+      connectTimeoutMS: 10_000,
+      socketTimeoutMS: 15_000,
       serverApi: { version: ServerApiVersion.v1, strict: true, deprecationErrors: true },
     });
     globalThis.jasperMongoClient = client.connect();
