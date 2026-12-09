@@ -5,6 +5,7 @@ import { initializePaystackTransaction, paystackIsConfigured } from "@/lib/payst
 import { getProducts } from "@/lib/products";
 import { productPrice } from "@/lib/format";
 import { sendNewOrderEmail } from "@/lib/order-email";
+import { convertProductsToUsd } from "@/lib/exchange-rate";
 import type { CartItem, Currency, Order } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -39,7 +40,7 @@ export async function POST(request: Request) {
 
   const currency = ["USD", "NGN"].includes(input.currency ?? "") ? input.currency! : "NGN";
   const requested = Array.isArray(input.items) ? input.items.slice(0, 25) : [];
-  const products = await getProducts();
+  const products = await convertProductsToUsd(await getProducts());
   const items = requested.flatMap(item => {
     const product = products.find(candidate => candidate.slug === item.slug);
     const quantity = Math.min(20, Math.max(1, Math.floor(Number(item.quantity))));
