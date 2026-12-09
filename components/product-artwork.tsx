@@ -17,19 +17,19 @@ export function ProductArtwork({
   bouquetClassName = "",
 }: ProductArtworkProps) {
   if (product.imagePresentation === "photo") {
-    return <Image src={product.image} alt={product.imageAlt} fill priority={priority} sizes={sizes} className={`${imageClassName} !object-cover !p-0`} />;
+    return <Image draggable={false} src={product.image} alt={product.imageAlt} fill priority={priority} sizes={sizes} className={`${imageClassName} pointer-events-none select-none !object-cover !p-0`} />;
   }
 
   if (product.category !== "Vessels") {
-    return <Image src={product.image} alt={product.imageAlt} fill priority={priority} sizes={sizes} className={imageClassName} />;
+    return <Image draggable={false} src={product.image} alt={product.imageAlt} fill priority={priority} sizes={sizes} className={`${imageClassName} pointer-events-none select-none`} />;
   }
 
   return <>
     <div className={`pointer-events-none absolute inset-x-[4%] top-[1%] z-0 h-[52%] ${bouquetClassName}`}>
-      <Image src="/images/realistic-bouquet.png" alt="" fill sizes={sizes} className="object-contain object-top drop-shadow-[0_16px_14px_rgba(45,31,22,.14)]" />
+      <Image draggable={false} src="/images/realistic-bouquet.png" alt="" fill sizes={sizes} className="pointer-events-none select-none object-contain object-top drop-shadow-[0_16px_14px_rgba(45,31,22,.14)]" />
     </div>
     <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[78%]">
-      <Image src={product.image} alt={product.imageAlt} fill priority={priority} sizes={sizes} className={imageClassName} />
+      <Image draggable={false} src={product.image} alt={product.imageAlt} fill priority={priority} sizes={sizes} className={`${imageClassName} pointer-events-none select-none`} />
     </div>
   </>;
 }
