@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Eye, EyeOff } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -8,6 +9,8 @@ export function AccountAuthForm({ mode }: { mode: "login" | "signup" }) {
   const router = useRouter();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -41,8 +44,8 @@ export function AccountAuthForm({ mode }: { mode: "login" | "signup" }) {
       <form onSubmit={submit} className="mt-9 space-y-5">
         {mode === "signup" && <label className="block text-[10px] uppercase tracking-[.15em] text-ink/50">Full name<input required name="name" autoComplete="name" className="mt-2 w-full border border-ink/20 bg-transparent px-4 py-3 text-base normal-case tracking-normal outline-none" /></label>}
         <label className="block text-[10px] uppercase tracking-[.15em] text-ink/50">Email<input required type="email" name="email" autoComplete="email" className="mt-2 w-full border border-ink/20 bg-transparent px-4 py-3 text-base normal-case tracking-normal outline-none" /></label>
-        <label className="block text-[10px] uppercase tracking-[.15em] text-ink/50">Password<input required minLength={10} type="password" name="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} className="mt-2 w-full border border-ink/20 bg-transparent px-4 py-3 text-base normal-case tracking-normal outline-none" /></label>
-        {mode === "signup" && <label className="block text-[10px] uppercase tracking-[.15em] text-ink/50">Confirm password<input required minLength={10} type="password" name="confirmPassword" autoComplete="new-password" className="mt-2 w-full border border-ink/20 bg-transparent px-4 py-3 text-base normal-case tracking-normal outline-none" /></label>}
+        <label className="block text-[10px] uppercase tracking-[.15em] text-ink/50">Password<div className="relative mt-2"><input required minLength={10} type={showPassword ? "text" : "password"} name="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} className="w-full border border-ink/20 bg-transparent px-4 py-3 pr-12 text-base normal-case tracking-normal outline-none" /><button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} className="absolute inset-y-0 right-0 px-4 text-ink/50 hover:text-ink">{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button></div></label>
+        {mode === "signup" && <label className="block text-[10px] uppercase tracking-[.15em] text-ink/50">Confirm password<div className="relative mt-2"><input required minLength={10} type={showConfirmPassword ? "text" : "password"} name="confirmPassword" autoComplete="new-password" className="w-full border border-ink/20 bg-transparent px-4 py-3 pr-12 text-base normal-case tracking-normal outline-none" /><button type="button" onClick={() => setShowConfirmPassword((visible) => !visible)} aria-label={showConfirmPassword ? "Hide password confirmation" : "Show password confirmation"} className="absolute inset-y-0 right-0 px-4 text-ink/50 hover:text-ink">{showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button></div></label>}
         {error && <p role="alert" className="text-sm text-burgundy">{error}</p>}
         <button disabled={loading} className="w-full bg-ink px-6 py-4 text-xs uppercase tracking-[.18em] text-ivory disabled:opacity-50">{loading ? "Please wait…" : mode === "signup" ? "Create account" : "Sign in"}</button>
       </form>
